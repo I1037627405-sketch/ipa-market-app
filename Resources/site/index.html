@@ -15,10 +15,10 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 a{color:#0a84ff;text-decoration:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 0 60px}
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;
-padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+padding:calc(10px + var(--safe-top, env(safe-area-inset-top, 0px))) 16px 10px;
 background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
 .bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px;
-padding:6px 4px;margin:-6px 0}
+padding:10px 8px;margin:-10px -8px}
 .bar h2{font-size:17px;margin:0;font-weight:600;flex:1;text-align:center;
 white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .ghost{width:52px}
@@ -75,7 +75,8 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 -webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:9;background:#000d;backdrop-filter:blur(20px);
-padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:.5px solid #2c2c2e}
+padding:calc(10px + var(--safe-top, env(safe-area-inset-top, 0px))) 16px 10px;
+border-bottom:.5px solid #2c2c2e}
 h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}
 .sub{font-size:12px;color:#8e8e93;margin-top:1px}
 input{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:0;
