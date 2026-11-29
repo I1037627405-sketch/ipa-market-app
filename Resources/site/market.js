@@ -1,16 +1,19 @@
 const byId = id => document.getElementById(id);
 const apps = new Map(catalog.map(app => [app.id, app]));
 const categories = new Map();
+const newSources = new Set(['Swaggy', '官方发布']);
 const tabs = ['discover', 'browse', 'library'];
 const collator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
 const pageSize = 30;
 const controls = {
   q: byId('query'),
   category: byId('category'),
+  source: byId('source'),
   system: byId('system'),
   sort: byId('sort'),
   sideload: byId('sideload'),
-  low: byId('low-risk')
+  low: byId('low-risk'),
+  new: byId('new-only')
 };
 let visibleCount = pageSize;
 let requestedLibrary = 0;
@@ -42,8 +45,9 @@ function appRow(app) {
   icon.loading = 'lazy';
   const copy = element('span', 'app-copy');
   const system = /^\d/.test(app.system) ? 'iOS ' + app.system + '+' : '';
+  const source = newSources.has(app.source) ? app.source : '';
   copy.append(element('strong', '', app.title),
-    element('small', '', [app.sizeLabel, system].filter(Boolean).join(' · ')));
+    element('small', '', [app.sizeLabel, system, source].filter(Boolean).join(' · ')));
   const arrow = element('span', 'row-arrow', '›');
   arrow.setAttribute('aria-hidden', 'true');
   link.append(icon, copy, arrow);
@@ -74,6 +78,9 @@ function renderDiscover() {
   const picks = ['goodnotes6-6-2-15', 'lightroompremium-9-1-1', 'infuse-8-0-4',
     'aidoku-0-6-6', 'sparkpremium-3-6-2', 'adguardpro-4-4-0'];
   displayRows(byId('picks'), picks.map(id => apps.get(id)).filter(Boolean));
+  const newPicks = ['piliplus-2-2-1', 'dolphinios-5-beta-6', 'saber-1-38-0',
+    'ytmusicultimate-1-2-7-5-36-2', 'utm-5-0-9', 'egg3ds-1-0'];
+  displayRows(byId('new-apps'), newPicks.map(id => apps.get(id)).filter(Boolean));
 }
 
 for (const [name, count] of categories) {
@@ -84,6 +91,8 @@ for (const [name, count] of categories) {
   byId('quick-categories').append(category);
 }
 controls.system.add(new Option('不限', ''));
+const sources = [...new Set(catalog.map(app => app.source).filter(Boolean))];
+for (const source of sources) controls.source.add(new Option(source, source));
 const versions = new Set(['18.0', '26.0', '27.0']);
 for (const app of catalog) {
   if (/^\d/.test(app.system)) versions.add(app.system.includes('.') ? app.system : app.system + '.0');
@@ -117,10 +126,12 @@ function renderBrowse() {
   const tokens = (filters.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matching = catalog.filter(app =>
     (!filters.category || app.category === filters.category) &&
+    (!filters.source || app.source === filters.source) &&
+    (!filters.new || newSources.has(app.source)) &&
     (!filters.sideload || app.type === 'ok') &&
     (!filters.low || app.risk === '低') &&
-    (!filters.system || compareVersions(app.system, filters.system) <= 0) &&
-    tokens.every(token => (app.search + ' ' + app.title.toLowerCase() + ' ' + app.category).includes(token))
+    (!filters.system || (app.system && compareVersions(app.system, filters.system) <= 0)) &&
+    tokens.every(token => [app.search, app.title, app.category, app.source].join(' ').toLowerCase().includes(token))
   );
 
   matching.sort((a, b) => {

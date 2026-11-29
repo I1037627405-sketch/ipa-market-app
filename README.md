@@ -11,7 +11,7 @@ ios-app/
 │   ├── IPAMarketApp.swift          SwiftUI + WKWebView 入口
 │   └── Info.plist                  bundle id / 显示名 / 横竖屏
 ├── Resources/
-│   └── site/                       整站资源（index.html + 358 详情页 + 图标 + 截图）
+│   └── site/                       整站资源（首页、目录、应用详情、图标和截图）
 └── .github/workflows/build.yml     云端编译 + 产出 IPA
 ```
 
@@ -62,6 +62,7 @@ IPA 是**未签名**的（`CODE_SIGNING_ALLOWED=NO`），所以必须自己签�
 - 桌面图标由原生资源目录 `Resources/Assets.xcassets` 提供
 - 打开直接进市场首页，全屏无地址栏
 - 首页分为发现、浏览和我的，支持拼音、分类、系统版本、体积排序、收藏和最近浏览
+- 可按来源查看目录和本次新增条目。新条目的下载地址指向 GitHub 的发布资产，详情页标明版本、来源和已核实的兼容信息
 - 点 App → 详情页 → 点「镜像加速」→ **跳转系统 Safari 下载 IPA**
 - 下载完回全能签导入
 
