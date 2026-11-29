@@ -11,8 +11,10 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 a{color:#0a84ff;text-decoration:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 0 60px}
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;
-padding:14px 16px;background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
-.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
+.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px;
+padding:6px 4px;margin:-6px 0}
 .bar h2{font-size:17px;margin:0;font-weight:600;flex:1;text-align:center;
 white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .ghost{width:52px}
@@ -44,6 +46,13 @@ border-bottom:.5px solid #2c2c2e;text-align:center}
 .shots::-webkit-scrollbar{display:none}
 .shots img{height:280px;border-radius:12px;border:.5px solid #2c2c2e;background:#1c1c1e}
 .desc{font-size:14px;color:#c7c7cc;white-space:pre-wrap;line-height:1.65}
+.diff{margin:0;padding:0;list-style:none;font-size:14px;color:#c7c7cc;line-height:1.6}
+.diff li{position:relative;padding:5px 0 5px 20px}
+.diff li:before{content:"";position:absolute;left:4px;top:13px;width:6px;height:6px;
+border-radius:50%;background:#30d158}
+.diff.tech li:before{background:#8e8e93}
+.diff.tech{font-size:12.5px;color:#8e8e93}
+.same{font-size:14px;color:#8e8e93;line-height:1.65}
 .kv{margin:0;font-size:14px}
 .kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
 border-bottom:.5px solid #1c1c1e}
@@ -62,7 +71,7 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 -webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:9;background:#000d;backdrop-filter:blur(20px);
-padding:12px 16px 10px;border-bottom:.5px solid #2c2c2e}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:.5px solid #2c2c2e}
 h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}
 .sub{font-size:12px;color:#8e8e93;margin-top:1px}
 input{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:0;
@@ -126,27 +135,8 @@ background:#1c1c1e;color:#f5f5f7;font-size:14px;outline:none}
   <div><b>143 MB</b><span>大小</span></div>
 </div>
 <div class="sec"><h3>预览</h3><div class="shots"><img src="../shots/documentsplus-8-10-5/1.jpg" loading="lazy" alt=""><img src="../shots/documentsplus-8-10-5/2.jpg" loading="lazy" alt=""><img src="../shots/documentsplus-8-10-5/3.jpg" loading="lazy" alt=""><img src="../shots/documentsplus-8-10-5/4.jpg" loading="lazy" alt=""></div></div>
-<div class="sec"><h3>简介</h3><div class="desc">Documents by Readdle is your file manager, document viewer, PDF editor, and archive extractor for iPhone and iPad. Browse and organize your files, extract ZIP and RAR archives, edit and sign PDFs, and convert or compress anything — all from one app.
-
-FILE MANAGER
-- Browse, organize, and manage local files and folders in one fast file browser, rename and color-tag them for quick access
-- Import files from your computer, download files directly from the web browser, or work with iCloud, Dropbox, Google Drive, and other cloud drives without downloading them
-
-
-ZIP &amp; RAR ARCHIVE EXTRACTOR
-- Unzip and extract ZIP and RAR archives directly on your iPhone or iPad
-- Create new ZIP archives to compress and share multiple files at once
-- Compress large files and folders to save storage space
-
-PDF EDITOR, VIEWER &amp; CONVERTER
-- View and read PDFs, books, and scanned documents with a fast built-in viewer
-- Edit or modify existing text directly inside a PDF
-- Highlight, add notes, and place stickers on PDFs and books
-- Merge multiple PDFs into one, or split, rotate, and reorder pages
-- Convert PDF to Word, JPG, PNG, HEIC, and other formats
-
-SIGN DOCUMENTS
-- Add your signature to PDF contracts and </div></div>
+<div class="sec"><h3>与原版的差异</h3><ul class="diff"><li>注入插件，行为与原版不同（具体改动见下方注入库）</li></ul></div>
+<div class="sec"><h3>技术信息</h3><ul class="diff tech"><li>二进制补丁</li><li>签名校验绕过（让 App 认为自己是正规安装）</li></ul></div>
 <div class="sec"><h3>信息</h3><dl class="kv">
   <div><dt>版本</dt><dd>8.10.5</dd></div>
   <div><dt>最低系统</dt><dd>iOS 15.0</dd></div>
@@ -157,4 +147,24 @@ SIGN DOCUMENTS
 </dl></div>
 <div class="note"><b>安装方式</b>：下载后在全能签 / eSign / Sideloadly 导入 → 选证书签名 → 安装。
 装完在「设置 → 通用 → VPN与设备管理」信任证书；iOS 16 以上需开启「开发者模式」。</div>
-</div></body></html>
+</div>
+<script>
+(function(){
+  var sx=0, sy=0, on=false, W=44, DX=72, DY=70;
+  document.addEventListener('touchstart', function(e){
+    var t=e.touches[0];
+    if(t.clientX < W){ sx=t.clientX; sy=t.clientY; on=true; }
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!on) return;
+    var t=e.touches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy);
+    if(dx > DX && dy < DY){ on=false; goBack(); }
+  }, {passive:true});
+  document.addEventListener('touchend', function(){ on=false; }, {passive:true});
+  function goBack(){
+    if(history.length > 1) history.back();
+    else location.href = '../index.html';
+  }
+})();
+</script>
+</body></html>

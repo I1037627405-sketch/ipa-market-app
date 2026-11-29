@@ -11,8 +11,10 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 a{color:#0a84ff;text-decoration:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 0 60px}
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;
-padding:14px 16px;background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
-.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
+.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px;
+padding:6px 4px;margin:-6px 0}
 .bar h2{font-size:17px;margin:0;font-weight:600;flex:1;text-align:center;
 white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .ghost{width:52px}
@@ -44,6 +46,13 @@ border-bottom:.5px solid #2c2c2e;text-align:center}
 .shots::-webkit-scrollbar{display:none}
 .shots img{height:280px;border-radius:12px;border:.5px solid #2c2c2e;background:#1c1c1e}
 .desc{font-size:14px;color:#c7c7cc;white-space:pre-wrap;line-height:1.65}
+.diff{margin:0;padding:0;list-style:none;font-size:14px;color:#c7c7cc;line-height:1.6}
+.diff li{position:relative;padding:5px 0 5px 20px}
+.diff li:before{content:"";position:absolute;left:4px;top:13px;width:6px;height:6px;
+border-radius:50%;background:#30d158}
+.diff.tech li:before{background:#8e8e93}
+.diff.tech{font-size:12.5px;color:#8e8e93}
+.same{font-size:14px;color:#8e8e93;line-height:1.65}
 .kv{margin:0;font-size:14px}
 .kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
 border-bottom:.5px solid #1c1c1e}
@@ -62,7 +71,7 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 -webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:9;background:#000d;backdrop-filter:blur(20px);
-padding:12px 16px 10px;border-bottom:.5px solid #2c2c2e}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:.5px solid #2c2c2e}
 h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}
 .sub{font-size:12px;color:#8e8e93;margin-top:1px}
 input{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:0;
@@ -126,25 +135,8 @@ background:#1c1c1e;color:#f5f5f7;font-size:14px;outline:none}
   <div><b>125 MB</b><span>大小</span></div>
 </div>
 <div class="sec"><h3>预览</h3><div class="shots"><img src="../shots/adobescanpremium-24-02-06/1.jpg" loading="lazy" alt=""><img src="../shots/adobescanpremium-24-02-06/2.jpg" loading="lazy" alt=""><img src="../shots/adobescanpremium-24-02-06/3.jpg" loading="lazy" alt=""><img src="../shots/adobescanpremium-24-02-06/4.jpg" loading="lazy" alt=""></div></div>
-<div class="sec"><h3>简介</h3><div class="desc">Major update: The new Digitize tool lets you scan handwritten notes and whiteboards into editable, searchable documents that look digitally created. 
-
-Adobe Scan is free to download and turns your mobile device into a powerful PDF and document scanner that helps you create, save, and organize your paper documents as digital files.
-
-6 WAYS TO USE ADOBE SCAN
-1) Save time with a fast document scanner: Use High-speed scan to bulk scan documents and turn stacks into PDFs in seconds.
-
-2) Clean up scans with Magic eraser: Auto-detect and remove thumbs, shadows, stains and creases so your document scans look clear and professional.
-
-3) Make a PDF with your phone: Convert paper documents or printed images into PDFs or JPEGs with the mobile PDF and photo scanner.
-
-4) Use the Extract pages tool to choose the pages you need from any multi-page scan and save them as a new PDF.
-
-5) Turn images to text: Use the image-to-text feature to make words in your scans searchable and editable with OCR.
-
-6) Scan anything: Receipts, IDs, notes, recipes, photos, business cards, whiteboards – scan documents into PDF or JPEG files you can work with on your phone, tablet, or computer.
-
-CAPTURE WITH PRECISION
-• </div></div>
+<div class="sec"><h3>与原版的差异</h3><ul class="diff"><li>注入插件，行为与原版不同（具体改动见下方注入库）</li><li>解锁原版需要付费的内购项目</li></ul></div>
+<div class="sec"><h3>技术信息</h3><ul class="diff tech"><li>Satella 内购破解（拦截 StoreKit 让付费判断返回已购买）</li><li>签名校验绕过（让 App 认为自己是正规安装）</li></ul></div>
 <div class="sec"><h3>信息</h3><dl class="kv">
   <div><dt>版本</dt><dd>24.02.06</dd></div>
   <div><dt>最低系统</dt><dd>iOS 15.0</dd></div>
@@ -155,4 +147,24 @@ CAPTURE WITH PRECISION
 </dl></div>
 <div class="note"><b>安装方式</b>：下载后在全能签 / eSign / Sideloadly 导入 → 选证书签名 → 安装。
 装完在「设置 → 通用 → VPN与设备管理」信任证书；iOS 16 以上需开启「开发者模式」。</div>
-</div></body></html>
+</div>
+<script>
+(function(){
+  var sx=0, sy=0, on=false, W=44, DX=72, DY=70;
+  document.addEventListener('touchstart', function(e){
+    var t=e.touches[0];
+    if(t.clientX < W){ sx=t.clientX; sy=t.clientY; on=true; }
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!on) return;
+    var t=e.touches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy);
+    if(dx > DX && dy < DY){ on=false; goBack(); }
+  }, {passive:true});
+  document.addEventListener('touchend', function(){ on=false; }, {passive:true});
+  function goBack(){
+    if(history.length > 1) history.back();
+    else location.href = '../index.html';
+  }
+})();
+</script>
+</body></html>

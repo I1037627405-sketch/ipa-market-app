@@ -11,8 +11,10 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 a{color:#0a84ff;text-decoration:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 0 60px}
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;
-padding:14px 16px;background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
-.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
+.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px;
+padding:6px 4px;margin:-6px 0}
 .bar h2{font-size:17px;margin:0;font-weight:600;flex:1;text-align:center;
 white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .ghost{width:52px}
@@ -44,6 +46,13 @@ border-bottom:.5px solid #2c2c2e;text-align:center}
 .shots::-webkit-scrollbar{display:none}
 .shots img{height:280px;border-radius:12px;border:.5px solid #2c2c2e;background:#1c1c1e}
 .desc{font-size:14px;color:#c7c7cc;white-space:pre-wrap;line-height:1.65}
+.diff{margin:0;padding:0;list-style:none;font-size:14px;color:#c7c7cc;line-height:1.6}
+.diff li{position:relative;padding:5px 0 5px 20px}
+.diff li:before{content:"";position:absolute;left:4px;top:13px;width:6px;height:6px;
+border-radius:50%;background:#30d158}
+.diff.tech li:before{background:#8e8e93}
+.diff.tech{font-size:12.5px;color:#8e8e93}
+.same{font-size:14px;color:#8e8e93;line-height:1.65}
 .kv{margin:0;font-size:14px}
 .kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
 border-bottom:.5px solid #1c1c1e}
@@ -62,7 +71,7 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 -webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:9;background:#000d;backdrop-filter:blur(20px);
-padding:12px 16px 10px;border-bottom:.5px solid #2c2c2e}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:.5px solid #2c2c2e}
 h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}
 .sub{font-size:12px;color:#8e8e93;margin-top:1px}
 input{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:0;
@@ -126,29 +135,8 @@ background:#1c1c1e;color:#f5f5f7;font-size:14px;outline:none}
   <div><b>8.1 MB</b><span>大小</span></div>
 </div>
 <div class="sec"><h3>预览</h3><div class="shots"><img src="../shots/starvpnplus-3-7-0/1.jpg" loading="lazy" alt=""><img src="../shots/starvpnplus-3-7-0/2.jpg" loading="lazy" alt=""><img src="../shots/starvpnplus-3-7-0/3.jpg" loading="lazy" alt=""><img src="../shots/starvpnplus-3-7-0/4.jpg" loading="lazy" alt=""></div></div>
-<div class="sec"><h3>简介</h3><div class="desc">Star VPN is best VPN for iPhone, iPad and iPod touch with unlimited bandwidth.
+<div class="sec"><h3>与原版的差异</h3><ul class="diff"><li>注入插件，行为与原版不同（具体改动见下方注入库）</li></ul></div>
 
-No logs saved. No registration required. One tap connect to fastest VPN servers.
-
-
-- Secure your connection
-  Star VPN provides additional level of security while your device connected to WiFi hotspots and other public internet sources. All your internet traffic is strongly encrypted.
-
-- Protect your privacy
-  Star VPN lets you access websites and apps anonymously with no concern about being tracked by your ISP or anybody else as your IP address will be changed.
-
-
-You can be a Premium member and get more features through auto-renewing subscription:
-
-Month: $9.99
-Year: $49.99
-
-- You can use same subscription on up to 6 devices on all supported platforms
-- Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period
-- Payment will be charged to iTunes Account at confirmation of purchase
-- Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal
-- Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user&#x27;s Account Settings after purchase
-</div></div>
 <div class="sec"><h3>信息</h3><dl class="kv">
   <div><dt>版本</dt><dd>3.7.0</dd></div>
   <div><dt>最低系统</dt><dd>iOS 10.0</dd></div>
@@ -159,4 +147,24 @@ Year: $49.99
 </dl></div>
 <div class="note"><b>安装方式</b>：下载后在全能签 / eSign / Sideloadly 导入 → 选证书签名 → 安装。
 装完在「设置 → 通用 → VPN与设备管理」信任证书；iOS 16 以上需开启「开发者模式」。</div>
-</div></body></html>
+</div>
+<script>
+(function(){
+  var sx=0, sy=0, on=false, W=44, DX=72, DY=70;
+  document.addEventListener('touchstart', function(e){
+    var t=e.touches[0];
+    if(t.clientX < W){ sx=t.clientX; sy=t.clientY; on=true; }
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!on) return;
+    var t=e.touches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy);
+    if(dx > DX && dy < DY){ on=false; goBack(); }
+  }, {passive:true});
+  document.addEventListener('touchend', function(){ on=false; }, {passive:true});
+  function goBack(){
+    if(history.length > 1) history.back();
+    else location.href = '../index.html';
+  }
+})();
+</script>
+</body></html>

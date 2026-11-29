@@ -11,8 +11,10 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 a{color:#0a84ff;text-decoration:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 0 60px}
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;
-padding:14px 16px;background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
-.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
+.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px;
+padding:6px 4px;margin:-6px 0}
 .bar h2{font-size:17px;margin:0;font-weight:600;flex:1;text-align:center;
 white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .ghost{width:52px}
@@ -44,6 +46,13 @@ border-bottom:.5px solid #2c2c2e;text-align:center}
 .shots::-webkit-scrollbar{display:none}
 .shots img{height:280px;border-radius:12px;border:.5px solid #2c2c2e;background:#1c1c1e}
 .desc{font-size:14px;color:#c7c7cc;white-space:pre-wrap;line-height:1.65}
+.diff{margin:0;padding:0;list-style:none;font-size:14px;color:#c7c7cc;line-height:1.6}
+.diff li{position:relative;padding:5px 0 5px 20px}
+.diff li:before{content:"";position:absolute;left:4px;top:13px;width:6px;height:6px;
+border-radius:50%;background:#30d158}
+.diff.tech li:before{background:#8e8e93}
+.diff.tech{font-size:12.5px;color:#8e8e93}
+.same{font-size:14px;color:#8e8e93;line-height:1.65}
 .kv{margin:0;font-size:14px}
 .kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
 border-bottom:.5px solid #1c1c1e}
@@ -62,7 +71,7 @@ font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-
 -webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:9;background:#000d;backdrop-filter:blur(20px);
-padding:12px 16px 10px;border-bottom:.5px solid #2c2c2e}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:.5px solid #2c2c2e}
 h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}
 .sub{font-size:12px;color:#8e8e93;margin-top:1px}
 input{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:0;
@@ -126,23 +135,8 @@ background:#1c1c1e;color:#f5f5f7;font-size:14px;outline:none}
   <div><b>116 MB</b><span>大小</span></div>
 </div>
 <div class="sec"><h3>预览</h3><div class="shots"><img src="../shots/watusi3-24-24-83/1.jpg" loading="lazy" alt=""><img src="../shots/watusi3-24-24-83/2.jpg" loading="lazy" alt=""><img src="../shots/watusi3-24-24-83/3.jpg" loading="lazy" alt=""><img src="../shots/watusi3-24-24-83/4.jpg" loading="lazy" alt=""></div></div>
-<div class="sec"><h3>简介</h3><div class="desc">Bring your group together on WhatsApp.
-WhatsApp from Meta is a free messaging and calling app for the people and groups in your life. Bring your best friends, parent group, study group, or neighborhood together to chat, make plans, and share moments.
+<div class="sec"><h3>与原版的差异</h3><ul class="diff"><li>隐藏已读与「正在输入」</li><li>防撤回，可看被撤回内容</li><li>保存他人的状态（Story）</li><li>自定义主题与字体</li><li>定时发送消息</li></ul></div>
 
-Get everyone into the conversation
-Invite people with a link or QR code. Names and profile photos help you know who&#x27;s who, and shared message history helps new members catch up.
-
-Make plans together
-Create events and track RSVPs. Use polls to choose a date or make a decision. Share your live location to find each other, and send documents up to 2GB.
-
-Keep your group organized
-Pin important messages. Admins can approve requests to join, and set group permissions. Have several related groups? Bring their chats and announcements together in a Community.
-
-Share more than messages
-Send HD photos and videos, voice messages, and short video notes. Make conversations your own with custom stickers, reactions, GIFs, and chat colors and backgrounds. Share everyday moments through Status-updates that disappear after 24 hours.
-
-Get together on a call
-Make unlimited voice and video calls with up to 32 people, with screen sharing, effects, and react</div></div>
 <div class="sec"><h3>信息</h3><dl class="kv">
   <div><dt>版本</dt><dd>24.24.83</dd></div>
   <div><dt>最低系统</dt><dd>iOS 12.0</dd></div>
@@ -153,4 +147,24 @@ Make unlimited voice and video calls with up to 32 people, with screen sharing, 
 </dl></div>
 <div class="note"><b>安装方式</b>：下载后在全能签 / eSign / Sideloadly 导入 → 选证书签名 → 安装。
 装完在「设置 → 通用 → VPN与设备管理」信任证书；iOS 16 以上需开启「开发者模式」。</div>
-</div></body></html>
+</div>
+<script>
+(function(){
+  var sx=0, sy=0, on=false, W=44, DX=72, DY=70;
+  document.addEventListener('touchstart', function(e){
+    var t=e.touches[0];
+    if(t.clientX < W){ sx=t.clientX; sy=t.clientY; on=true; }
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!on) return;
+    var t=e.touches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy);
+    if(dx > DX && dy < DY){ on=false; goBack(); }
+  }, {passive:true});
+  document.addEventListener('touchend', function(){ on=false; }, {passive:true});
+  function goBack(){
+    if(history.length > 1) history.back();
+    else location.href = '../index.html';
+  }
+})();
+</script>
+</body></html>
