@@ -11,16 +11,21 @@ struct MarketWebView: UIViewRepresentable {
         cfg.allowsInlineMediaPlayback = true
         cfg.preferences.javaScriptCanOpenWindowsAutomatically = false
 
-        let web = WKWebView(frame: .zero, configuration: cfg)
-        web.navigationDelegate = context.coordinator
+        let coordinator = context.coordinator
+        let web = SafeAreaWebView(frame: .zero, configuration: cfg)
+        web.navigationDelegate = coordinator
         // 保持全屏铺满，安全区靠注入的 CSS 变量处理
         web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.scrollView.bounces = true
+        web.allowsBackForwardNavigationGestures = false
         web.isOpaque = false
         web.backgroundColor = .black
         web.scrollView.backgroundColor = .black
-        web.scrollView.bounces = true
 
-        context.coordinator.webView = web
+        coordinator.webView = web
+        web.onSafeAreaChange = { [weak coordinator] in
+            coordinator?.injectSafeArea()
+        }
 
         if let url = Bundle.main.url(forResource: "index",
                                     withExtension: "html",
@@ -32,20 +37,34 @@ struct MarketWebView: UIViewRepresentable {
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
+    private final class SafeAreaWebView: WKWebView {
+        var onSafeAreaChange: (() -> Void)?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            onSafeAreaChange?()
+        }
+
+        override func safeAreaInsetsDidChange() {
+            super.safeAreaInsetsDidChange()
+            onSafeAreaChange?()
+        }
+    }
+
     final class Coordinator: NSObject, WKNavigationDelegate {
         weak var webView: WKWebView?
 
-        /// 页面加载完成后把真实安全区高度写进 CSS 变量，
-        /// 让顶栏的 env(safe-area-inset-top) 在 WKWebView 里也能正确避让刘海。
+        /// 将当前窗口的安全区写入网页的 CSS 变量。
         func injectSafeArea() {
-            guard let web = webView, let win = web.window else { return }
-            let top = win.safeAreaInsets.top
-            let bottom = win.safeAreaInsets.bottom
+            guard let webView, let window = webView.window else { return }
+            let insets = window.safeAreaInsets
             let js = """
-            document.documentElement.style.setProperty('--safe-top','\(top)px');
-            document.documentElement.style.setProperty('--safe-bottom','\(bottom)px');
+            if (document.documentElement) {
+                document.documentElement.style.setProperty('--safe-top', '\(insets.top)px');
+                document.documentElement.style.setProperty('--safe-bottom', '\(insets.bottom)px');
+            }
             """
-            web.evaluateJavaScript(js, completionHandler: nil)
+            webView.evaluateJavaScript(js, completionHandler: nil)
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -60,7 +79,7 @@ struct MarketWebView: UIViewRepresentable {
             }
         }
 
-        /// 站内 file:// 放行；GitHub / 镜像等外链交给系统 Safari 下载
+        /// 放行本地页面，将用户点击的外链交给系统打开。
         func webView(_ webView: WKWebView,
                      decidePolicyFor navigationAction: WKNavigationAction,
                      decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
