@@ -1,0 +1,4 @@
+﻿# 可选：排除 macOS 垃圾文件
+.DS_Store
+build/
+*.xcuserstate

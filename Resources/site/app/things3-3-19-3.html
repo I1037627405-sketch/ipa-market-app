@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Things 3 · IPA 市场</title><meta name="theme-color" content="#000">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#000;color:#f5f5f7;
+font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:#0a84ff;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 0 60px}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;
+padding:14px 16px;background:#000d;backdrop-filter:blur(20px);border-bottom:.5px solid #2c2c2e}
+.bar .back{font-size:17px;color:#0a84ff;display:flex;align-items:center;gap:3px}
+.bar h2{font-size:17px;margin:0;font-weight:600;flex:1;text-align:center;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .ghost{width:52px}
+.hero{display:flex;gap:16px;padding:22px 18px 18px;align-items:flex-start}
+.hero img{width:112px;height:112px;border-radius:24px;flex:none;
+box-shadow:0 6px 22px #000a;background:#1c1c1e}
+.hero .r{flex:1;min-width:0}
+.hero h1{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.25;word-break:break-word}
+.hero .dev{font-size:14px;color:#8e8e93;margin-bottom:10px;word-break:break-all}
+.hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:11px;padding:3px 8px;border-radius:6px;background:#1c1c1e;color:#aeaeb2}
+.tag.hot{background:#0a84ff22;color:#4ca9ff}
+.tag.warn{background:#ff9f0a22;color:#ffb340}
+.tag.bad{background:#ff453a22;color:#ff6961}
+.tag.ok{background:#30d15822;color:#5ce07b}
+.dl{display:block;margin:4px 18px 0;padding:14px;border-radius:14px;text-align:center;
+background:#0a84ff;color:#fff;font-size:17px;font-weight:600}
+.dl:active{background:#0066cc}
+.dl.sub{background:#1c1c1e;color:#0a84ff;margin-top:8px;font-size:15px;padding:12px}
+.stats{display:flex;margin:22px 18px 0;padding:16px 0;border-top:.5px solid #2c2c2e;
+border-bottom:.5px solid #2c2c2e;text-align:center}
+.stats div{flex:1;padding:0 6px;border-right:.5px solid #2c2c2e}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:15px;color:#f5f5f7}
+.stats span{font-size:11px;color:#8e8e93;text-transform:uppercase;letter-spacing:.4px}
+.sec{padding:22px 18px 0}
+.sec h3{font-size:19px;font-weight:700;margin:0 0 10px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{height:280px;border-radius:12px;border:.5px solid #2c2c2e;background:#1c1c1e}
+.desc{font-size:14px;color:#c7c7cc;white-space:pre-wrap;line-height:1.65}
+.kv{margin:0;font-size:14px}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+border-bottom:.5px solid #1c1c1e}
+.kv dt{color:#8e8e93;flex:none}
+.kv dd{margin:0;text-align:right;word-break:break-all;color:#f5f5f7}
+.note{margin:20px 18px 0;padding:14px;border-radius:12px;background:#1c1c1e;
+font-size:13px;color:#aeaeb2;line-height:1.6}
+.note b{color:#f5f5f7}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;color:#8e8e93}
+.rate .st{color:#ff9f0a;font-size:14px;letter-spacing:1px}
+
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#000;color:#f5f5f7;
+font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;
+-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:9;background:#000d;backdrop-filter:blur(20px);
+padding:12px 16px 10px;border-bottom:.5px solid #2c2c2e}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px}
+.sub{font-size:12px;color:#8e8e93;margin-top:1px}
+input{width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:0;
+background:#1c1c1e;color:#f5f5f7;font-size:15px;outline:none}
+input::placeholder{color:#636366}
+section{padding:20px 0 2px}
+.rowhead{display:flex;align-items:baseline;justify-content:space-between;padding:0 18px 10px}
+.rowhead h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.3px}
+.rowhead span{font-size:12px;color:#8e8e93}
+.scroller{display:flex;gap:12px;overflow-x:auto;padding:0 18px 6px;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.tile{width:104px;flex:none}
+.tile img{width:104px;height:104px;border-radius:22px;background:#1c1c1e;
+border:.5px solid #2c2c2e;display:block}
+.tile b{display:block;font-size:12px;font-weight:500;margin-top:6px;line-height:1.3;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile span{display:block;font-size:11px;color:#8e8e93;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis}
+ul{list-style:none;margin:0;padding:8px 10px 60px}
+.card{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px}
+.card:active{background:#1c1c1e}
+.card img{width:54px;height:54px;border-radius:13px;flex:none;background:#1c1c1e;
+border:.5px solid #2c2c2e}
+.ci{flex:1;min-width:0}
+.ci b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis}
+.ci span{font-size:12px;color:#8e8e93;display:block;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis}
+.chev{color:#48484a;font-size:20px;padding-right:4px}
+.empty{padding:50px;text-align:center;color:#636366}
+#results{display:none}
+.chips{display:flex;gap:7px;overflow-x:auto;margin-top:9px;padding-bottom:2px;
+scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:20px;background:#1c1c1e;color:#aeaeb2;
+font-size:13px;border:0;font-family:inherit;white-space:nowrap}
+.chip.on{background:#0a84ff;color:#fff}
+.chip:active{opacity:.7}
+.iosrow{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;color:#8e8e93}
+.iosrow select{flex:1;margin-top:0;padding:8px 10px;border-radius:10px;border:0;
+background:#1c1c1e;color:#f5f5f7;font-size:14px;outline:none}
+#count{font-size:12px;color:#8e8e93;padding:10px 18px 0}
+
+.dlbox{padding:0 2px}
+.hint{font-size:12px;color:#636366;padding:10px 18px 0;line-height:1.5}
+</style></head><body>
+<div class="bar"><a class="back" href="../index.html"><span>‹</span> 市场</a>
+<h2>Things 3</h2><div class="ghost"></div></div>
+<div class="wrap">
+<div class="hero">
+  <img src="../icons/things3-3-19-3.png" alt="Things 3">
+  <div class="r"><h1>Things 3</h1><div class="dev">Cultured Code GmbH &amp; Co. KG</div>
+  <div class="rate"><span class="st">★★★★⯨</span>4.8　28,132 个评分</div><div class="badges"><span class="tag ok">可直接侧载</span><span class="tag ok">低风险</span><span class="tag hot">已修改 / 注入插件</span><span class="tag hot">商店价 $6.99</span></div></div>
+</div>
+<div class="dlbox"><a class="dl" href="https://gh-proxy.com/https://github.com/Neoncat-OG/TrollStore-IPAs/releases/download/Things3/Things3-3.19.3.ipa" rel="noreferrer">镜像加速 · 49 MB</a><a class="dl sub" href="https://ghfast.top/https://github.com/Neoncat-OG/TrollStore-IPAs/releases/download/Things3/Things3-3.19.3.ipa" rel="noreferrer">备用线路 · 49 MB</a><a class="dl sub" href="https://github.com/Neoncat-OG/TrollStore-IPAs/releases/download/Things3/Things3-3.19.3.ipa" rel="noreferrer">GitHub 直连 · 49 MB</a></div>
+<div class="hint">三个线路任选其一，国内优先用「镜像加速」。下载后在全能签 / eSign 里导入签名安装。</div>
+<div class="stats">
+  <div><b>4.8</b><span>评分</span></div>
+  <div><b>4+</b><span>年龄</span></div>
+  <div><b>Producti</b><span>分类</span></div>
+  <div><b>49 MB</b><span>大小</span></div>
+</div>
+<div class="sec"><h3>预览</h3><div class="shots"><img src="../shots/things3-3-19-3/1.jpg" loading="lazy" alt=""><img src="../shots/things3-3-19-3/2.jpg" loading="lazy" alt=""><img src="../shots/things3-3-19-3/3.jpg" loading="lazy" alt=""><img src="../shots/things3-3-19-3/4.jpg" loading="lazy" alt=""></div></div>
+<div class="sec"><h3>简介</h3><div class="desc">Get things done! The award-winning Things app helps you plan your day, manage your projects, and make real progress toward your goals.
+
+Best of all, it’s easy to use. Within the hour, you’ll have everything off your mind and neatly organized—from routine tasks to your biggest life goals—and you can start focusing on what matters today.
+
+“Things offers the best combination of design and functionality of any app we tested, with nearly all the features of other power user applications and a delightful interface that never gets in the way of your work.”
+—Wirecutter, The New York Times
+
+
+KEY FEATURES
+
+• Your To-Dos
+Your basic building block is the almighty To-Do—each a small step toward a great accomplishment. You can add notes, tag it, schedule it, and break it down into smaller steps.
+
+• Your Projects
+Create a Project for any big goal, then add the to-dos to reach it. Use headings to structure your list as you outline your plan. There’s also a place to jot down your notes, and a deadline to keep you on schedule.
+
+• Your Areas
+Create an Area for each sphere of your life, such as Work, Family, Finance, and so on. This keeps everything neatly organized, and helps you see the big picture </div></div>
+<div class="sec"><h3>信息</h3><dl class="kv">
+  <div><dt>版本</dt><dd>3.19.3</dd></div>
+  <div><dt>最低系统</dt><dd>iOS 12.1</dd></div>
+  <div><dt>Bundle ID</dt><dd>com.culturedcode.ThingsiPhone</dd></div>
+  <div><dt>文件大小</dt><dd>48.8 MB</dd></div>
+  <div><dt>文件名</dt><dd>Things3-3.19.3.ipa</dd></div>
+  <div><dt>来源仓库</dt><dd>Neoncat-OG/TrollStore-IPAs</dd></div>
+</dl></div>
+<div class="note"><b>安装方式</b>：下载后在全能签 / eSign / Sideloadly 导入 → 选证书签名 → 安装。
+装完在「设置 → 通用 → VPN与设备管理」信任证书；iOS 16 以上需开启「开发者模式」。</div>
+</div></body></html>

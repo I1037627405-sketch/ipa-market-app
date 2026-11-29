@@ -1,0 +1,31 @@
+name: IPAMarket
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    iOS: "15.0"
+
+targets:
+  IPAMarket:
+    type: application
+    platform: iOS
+    sources:
+      # Swift 源码（Info.plist 由 INFOPLIST_FILE 处理，不要再当资源拷贝）
+      - path: Sources
+        excludes:
+          - "Info.plist"
+      # 整站作为 folder reference 原样拷进 .app/site/
+      - path: Resources/site
+        type: folder
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.ipamarket
+        PRODUCT_NAME: IPAMarket
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        ENABLE_BITCODE: NO
