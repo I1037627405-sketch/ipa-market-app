@@ -1,26 +1,34 @@
-const VER = 'ipa-market-v1';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VER).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+const PREFIX = 'ipa-market-';
+const VERSION = PREFIX + 'v2';
+const CORE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png',
+  './market.css', './catalog.js', './library.js', './market.js', './detail.css', './detail.js'];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks =>
-    Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(
+    keys.filter(key => key.startsWith(PREFIX) && key !== VERSION).map(key => caches.delete(key))
+  )).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
-  if (url.origin !== location.origin) return;   // 外部 IPA 链接不缓存
-  e.respondWith(
-    caches.match(e.request).then(hit => {
-      const net = fetch(e.request).then(res => {
-        if (res && res.status === 200) {
-          const cp = res.clone();
-          caches.open(VER).then(c => c.put(e.request, cp));
-        }
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    })
-  );
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    try {
+      const response = await fetch(request);
+      if (response.ok) await cache.put(request, response.clone()).catch(() => {});
+      return response;
+    } catch (_) {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      if (url.href === self.registration.scope) return (await cache.match('./index.html')) || Response.error();
+      return Response.error();
+    }
+  })());
 });
