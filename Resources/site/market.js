@@ -15,12 +15,15 @@ const controls = {
   sort: byId('sort'),
   sideload: byId('sideload'),
   low: byId('low-risk'),
-  new: byId('new-only')
+  new: byId('new-only'),
+  deepseek: byId('deepseek-only')
 };
 let visibleCount = pageSize;
 let requestedLibrary = 0;
 
-for (const app of catalog) categories.set(app.category, (categories.get(app.category) || 0) + 1);
+for (const app of catalog) {
+  if (!app.archiveOnly) categories.set(app.category, (categories.get(app.category) || 0) + 1);
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -101,7 +104,7 @@ for (const app of catalog) {
 for (const version of [...versions].sort(compareVersions).reverse()) {
   controls.system.add(new Option('iOS ' + version, version));
 }
-byId('catalog-size').textContent = catalog.length + ' 条资源 · ' + categories.size + ' 个分类';
+byId('catalog-size').textContent = catalog.filter(app => !app.archiveOnly).length + ' 条资源 · ' + categories.size + ' 个分类';
 
 function comparePublished(a, b) {
   return (b.published || '').localeCompare(a.published || '');
@@ -131,6 +134,7 @@ function renderBrowse() {
   const filters = currentFilters();
   const tokens = (filters.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matching = catalog.filter(app =>
+    (filters.deepseek ? app.deepseek : !app.archiveOnly) &&
     (!filters.category || app.category === filters.category) &&
     (!filters.source || app.source === filters.source) &&
     (!filters.channel || app.channel === filters.channel) &&
