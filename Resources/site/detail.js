@@ -18,6 +18,25 @@ back.addEventListener('click', event => {
   goBack();
 });
 
+const copyLink = document.querySelector('[data-copy-download]');
+if (copyLink) {
+  const download = document.querySelector('.dl');
+  const field = document.querySelector('#download-url');
+  const status = document.querySelector('#download-status');
+  copyLink.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(download.href);
+      status.textContent = '已复制下载链接';
+    } catch (_) {
+      field.hidden = false;
+      field.value = download.href;
+      field.focus();
+      field.select();
+      status.textContent = '长按链接可复制';
+    }
+  });
+}
+
 function paintSaved(state) {
   const saved = state.saved.includes(appID);
   save.setAttribute('aria-pressed', String(saved));

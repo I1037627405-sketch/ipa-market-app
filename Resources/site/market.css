@@ -37,6 +37,14 @@ h2 { font-size: 1.28rem; }
 .wordmark { font-size: 1.05rem; font-weight: 800; letter-spacing: .015em; }
 .market-main { padding-top: 21px; padding-bottom: calc(88px + var(--bottom)); }
 .market-main h1 { margin-bottom: 18px; }
+.collection-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.collection-nav a { display: inline-flex; align-items: center; min-height: 42px; padding: 6px 13px; border: 1px solid var(--border); border-radius: 100px; background: var(--surface); color: var(--accent); font-size: .83rem; }
+.collection-nav a:hover { background: var(--raised); }
+.app-copy .app-source { color: var(--accent); font-size: .69rem; }
+.filter-panel { margin-top: 10px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+.filter-panel summary { cursor: pointer; min-height: 44px; padding: 10px 12px; font-size: .89rem; }
+.filter-panel summary span { float: right; padding-left: 8px; color: var(--accent); }
+.filter-panel .filters { padding: 0 12px 12px; margin-top: 0; }
 .spotlight {
   position: relative;
   display: flex;

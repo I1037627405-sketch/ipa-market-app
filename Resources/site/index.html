@@ -24,10 +24,15 @@
   <main class="shell market-main">
     <section id="panel-discover">
       <h1>发现</h1>
+      <nav class="collection-nav" aria-label="专题">
+        <a href="#browse?channel=standalone">独立发行</a>
+        <a href="#browse?channel=variant">商店另版</a>
+        <a href="#browse?channel=alternative">开源替代</a>
+      </nav>
       <div id="spotlight"></div>
       <div class="section-head"><h2>精选应用</h2><a href="#browse">浏览全部 <span aria-hidden="true">›</span></a></div>
       <div id="picks" class="app-grid"></div>
-      <div class="section-head"><h2>本次新增</h2><a href="#browse?new=1">查看全部新增 <span aria-hidden="true">›</span></a></div>
+      <div class="section-head"><h2>本次新增</h2><a href="#browse?new=1&amp;sort=recent">查看全部新增 <span aria-hidden="true">›</span></a></div>
       <div id="new-apps" class="app-grid"></div>
       <div class="section-head"><h2>按分类探索</h2></div>
       <div id="quick-categories" class="category-grid"></div>
@@ -38,15 +43,19 @@
         <span aria-hidden="true" class="search-icon"></span>
         <input id="query" type="search" aria-label="搜索应用" placeholder="搜索应用名、拼音或分类" autocomplete="off" enterkeyhint="search">
       </form>
-      <div class="filters">
+      <details class="filter-panel" id="filter-panel">
+        <summary>排序与筛选 <span id="filter-summary"></span></summary>
+        <div class="filters">
         <label>分类 <select id="category"><option value="">全部分类</option></select></label>
         <label>来源 <select id="source"><option value="">全部来源</option></select></label>
         <label>系统 <select id="system"></select></label>
-        <label>排序 <select id="sort"><option value="">名称</option><option value="size">体积最小</option><option value="system">最低系统</option></select></label>
+        <label>类型 <select id="channel"><option value="">全部类型</option><option value="standalone">独立发行</option><option value="variant">商店另版</option><option value="alternative">开源替代</option></select></label>
+        <label>排序 <select id="sort"><option value="">名称</option><option value="recent">最新发布</option><option value="size">体积最小</option><option value="system">最低系统</option></select></label>
         <label class="check"><input id="sideload" type="checkbox"> 仅看可侧载</label>
         <label class="check"><input id="low-risk" type="checkbox"> 低风险（来源标注）</label>
         <label class="check"><input id="new-only" type="checkbox"> 本次新增</label>
-      </div>
+        </div>
+      </details>
       <div class="section-head"><p id="result-count" role="status"></p><button type="button" id="reset-filters" class="plain">清除筛选</button></div>
       <div id="results" class="app-grid"></div>
       <p id="no-results" class="empty" hidden>没有匹配的应用，试试其他关键词或清除筛选。</p>

@@ -32,6 +32,13 @@
 .dl { flex: 1 1 100%; min-height: 47px; display: grid; place-items: center; padding: 8px 12px; border-radius: 12px; background: var(--accent); color: var(--ink); text-align: center; font-weight: 750; }
 .dl.sub { flex: 1 1 132px; min-height: 42px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: .81rem; font-weight: 550; }
 .hint { margin-block: 9px 18px; color: var(--muted); font-size: .77rem; }
+.share-tools { margin: 8px 0; }
+.share-tools button { color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 9px; min-height: 44px; padding: 6px 10px; font-size: .84rem; }
+.share-tools input { display: block; width: 100%; margin-top: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.share-tools [role="status"] { margin-inline-start: 8px; font-size: .78rem; color: var(--muted); }
+.integrity { margin-top: 18px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; font-size: .83rem; }
+.integrity summary { cursor: pointer; }
+.integrity code { display: block; margin-top: 8px; overflow-wrap: anywhere; color: var(--muted); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); text-align: center; }
 .stats div { padding: 3px; overflow-wrap: anywhere; }
 .stats div + div { border-left: 1px solid var(--border); }
