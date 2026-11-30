@@ -1,5 +1,5 @@
 const PREFIX = 'ipa-market-';
-const VERSION = PREFIX + 'v5';
+const VERSION = PREFIX + 'v6';
 const CORE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './market.css', './catalog.js', './library.js', './market.js', './detail.css', './detail.js'];
 
