@@ -177,4 +177,15 @@ h2 { font-size: 1.28rem; }
 @media (min-width: 820px) {
   .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-.app-icon.icon-initials { display: grid; place-items: center; color: var(--accent); font-size: .82rem; font-weight: 750; }
+.app-row .icon-symbol, .icon-symbol {
+  display: grid;
+  place-items: center;
+  color: #f5efff;
+  background: linear-gradient(145deg, #5a4782, #27263d);
+  font-size: 1.4rem;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px #ffffff20;
+}
+.icon-symbol[data-art="work"] { background: linear-gradient(145deg, #13665f, #183b43); }
+.icon-symbol[data-art="map"] { background: linear-gradient(145deg, #256385, #1b344c); }
+.icon-symbol[data-art="game"] { background: linear-gradient(145deg, #9a4e32, #472841); }

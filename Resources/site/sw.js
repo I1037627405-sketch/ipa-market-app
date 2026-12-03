@@ -1,5 +1,5 @@
 const PREFIX = 'ipa-market-';
-const VERSION = PREFIX + 'v1.9';
+const VERSION = PREFIX + 'v1.9.1';
 const CORE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './market.css', './catalog.js', './library.js', './market.js', './detail.css', './detail.js'];
 

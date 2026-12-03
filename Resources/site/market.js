@@ -47,18 +47,21 @@ function detailURL(app) {
 function appRow(app) {
   const link = element('a', 'app-row');
   link.href = detailURL(app);
-  const initials = () => {
-    const badge = element('span', 'app-icon icon-initials', app.initials || Array.from(app.title.trim()).slice(0, 2).join('').toUpperCase());
+  const symbol = () => {
+    const badge = element('span', 'app-icon icon-symbol', app.art?.glyph || '◇');
+    badge.dataset.art = app.art?.kind || 'life';
     badge.setAttribute('aria-hidden', 'true');
     return badge;
   };
-  let icon = initials();
-  if (!app.initials) {
+  let icon;
+  if (app.icon) {
     icon = element('img', 'app-icon');
     icon.src = app.icon;
     icon.alt = '';
     icon.loading = 'lazy';
-    icon.addEventListener('error', () => icon.replaceWith(initials()), { once: true });
+    icon.addEventListener('error', () => icon.replaceWith(symbol()), { once: true });
+  } else {
+    icon = symbol();
   }
   const copy = element('span', 'app-copy');
   const system = /^\d/.test(app.system) ? 'iOS ' + app.system + '+' : '';
