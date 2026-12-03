@@ -8,6 +8,17 @@ const fromHome = previous && previous.protocol === home.protocol && previous.hos
 home.hash = location.hash || '#browse';
 back.href = home.href;
 
+const versionPicker = document.querySelector('#app-version');
+if (versionPicker) {
+  versionPicker.value = appID;
+  versionPicker.addEventListener('change', () => {
+    const target = versionPicker.value;
+    if (target !== appID && /^[a-z0-9-]+$/.test(target)) {
+      location.replace(target + '.html' + home.hash);
+    }
+  });
+}
+
 function goBack() {
   if (fromHome && history.length > 1) history.back();
   else location.assign(home.href);

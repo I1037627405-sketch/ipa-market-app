@@ -65,3 +65,7 @@
 .preview-overlay img { max-height: 100%; object-fit: contain; }
 .preview-close { position: absolute; inset: calc(4px + var(--top)) 14px auto auto; color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-height: 40px; padding: 6px 14px; }
 body.preview-open { overflow: hidden; }
+.hero-initials { display: grid; place-items: center; flex: 0 0 64px; width: 64px; height: 64px; border-radius: 16px; background: var(--raised); color: var(--accent); font-weight: 750; }
+.version-picker { display: grid; gap: 6px; margin-bottom: 12px; }
+.version-picker label { font-weight: 700; font-size: .88rem; }
+.version-picker select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }

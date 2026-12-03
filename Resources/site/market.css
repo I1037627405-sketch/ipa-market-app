@@ -177,3 +177,4 @@ h2 { font-size: 1.28rem; }
 @media (min-width: 820px) {
   .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+.app-icon.icon-initials { display: grid; place-items: center; color: var(--accent); font-size: .82rem; font-weight: 750; }

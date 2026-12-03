@@ -1,6 +1,7 @@
 const byId = id => document.getElementById(id);
 const apps = new Map(catalog.map(app => [app.id, app]));
 const categories = new Map();
+const versionCounts = new Map();
 const channelLabels = { standalone: '独立发行', variant: '商店另版', alternative: '开源替代' };
 const latestBatch = catalog.reduce((current, app) => Math.max(current, app.batch || 0), 0);
 const tabs = ['discover', 'browse', 'library'];
@@ -20,7 +21,12 @@ const controls = {
 let visibleCount = pageSize;
 let requestedLibrary = 0;
 
-for (const app of catalog) categories.set(app.category, (categories.get(app.category) || 0) + 1);
+for (const app of catalog) {
+  const key = app.group || app.id;
+  if (!categories.has(app.category)) categories.set(app.category, new Set());
+  categories.get(app.category).add(key);
+  versionCounts.set(key, (versionCounts.get(key) || 0) + 1);
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -41,15 +47,25 @@ function detailURL(app) {
 function appRow(app) {
   const link = element('a', 'app-row');
   link.href = detailURL(app);
-  const icon = element('img', 'app-icon');
-  icon.src = app.icon;
-  icon.alt = '';
-  icon.loading = 'lazy';
+  const initials = () => {
+    const badge = element('span', 'app-icon icon-initials', app.initials || Array.from(app.title.trim()).slice(0, 2).join('').toUpperCase());
+    badge.setAttribute('aria-hidden', 'true');
+    return badge;
+  };
+  let icon = initials();
+  if (!app.initials) {
+    icon = element('img', 'app-icon');
+    icon.src = app.icon;
+    icon.alt = '';
+    icon.loading = 'lazy';
+    icon.addEventListener('error', () => icon.replaceWith(initials()), { once: true });
+  }
   const copy = element('span', 'app-copy');
   const system = /^\d/.test(app.system) ? 'iOS ' + app.system + '+' : '';
   const source = channelLabels[app.channel] || app.source;
+  const count = versionCounts.get(app.group || app.id);
   copy.append(element('strong', '', app.title),
-    element('small', '', [app.version ? 'v' + app.version : '', system, app.sizeLabel].filter(Boolean).join(' · ')));
+    element('small', '', [count > 1 ? count + ' 个版本' : app.version ? 'v' + app.version : '', system, app.sizeLabel].filter(Boolean).join(' · ')));
   if (source) copy.append(element('small', 'app-source', source));
   const arrow = element('span', 'row-arrow', '›');
   arrow.setAttribute('aria-hidden', 'true');
@@ -59,6 +75,16 @@ function appRow(app) {
 
 function displayRows(container, list) {
   container.replaceChildren(...list.map(appRow));
+}
+
+function onePerApp(entries) {
+  const seen = new Set();
+  return entries.filter(app => {
+    const key = app.group || app.id;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 function renderDiscover() {
@@ -81,14 +107,14 @@ function renderDiscover() {
   const picks = ['goodnotes6-6-2-15', 'lightroompremium-9-1-1', 'infuse-8-0-4',
     'aidoku-0-6-6', 'sparkpremium-3-6-2', 'adguardpro-4-4-0'];
   displayRows(byId('picks'), picks.map(id => apps.get(id)).filter(Boolean));
-  displayRows(byId('new-apps'), catalog.filter(app => app.batch === latestBatch).sort(comparePublished).slice(0, 6));
+  displayRows(byId('new-apps'), onePerApp(catalog.filter(app => app.batch === latestBatch).sort(comparePublished)).slice(0, 6));
 }
 
-for (const [name, count] of categories) {
+for (const [name, entries] of categories) {
   controls.category.add(new Option(name, name));
   const category = element('a', 'category');
   category.href = browseURL({ category: name });
-  category.append(element('span', '', name), element('small', '', String(count)));
+  category.append(element('span', '', name), element('small', '', String(entries.size)));
   byId('quick-categories').append(category);
 }
 controls.system.add(new Option('不限', ''));
@@ -101,7 +127,7 @@ for (const app of catalog) {
 for (const version of [...versions].sort(compareVersions).reverse()) {
   controls.system.add(new Option('iOS ' + version, version));
 }
-byId('catalog-size').textContent = catalog.length + ' 条资源 · ' + categories.size + ' 个分类';
+byId('catalog-size').textContent = versionCounts.size + ' 个应用 · ' + catalog.length + ' 个版本';
 
 function comparePublished(a, b) {
   return (b.published || '').localeCompare(a.published || '');
@@ -153,12 +179,13 @@ function renderBrowse() {
       const diff = comparePublished(a, b);
       if (diff) return diff;
     }
-    return collator.compare(a.title, b.title);
+    return collator.compare(a.title, b.title) || collator.compare(b.version || '', a.version || '');
   });
-  displayRows(byId('results'), matching.slice(0, visibleCount));
-  byId('result-count').textContent = matching.length + ' 个应用';
-  byId('no-results').hidden = matching.length !== 0;
-  byId('more').hidden = matching.length <= visibleCount;
+  const results = onePerApp(matching);
+  displayRows(byId('results'), results.slice(0, visibleCount));
+  byId('result-count').textContent = results.length + ' 个应用';
+  byId('no-results').hidden = results.length !== 0;
+  byId('more').hidden = results.length <= visibleCount;
   byId('reset-filters').hidden = Object.keys(filters).length === 0;
   const active = Object.keys(filters).filter(key => key !== 'q').length;
   byId('filter-summary').textContent = active ? active + ' 项已应用' : '';
