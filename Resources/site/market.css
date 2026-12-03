@@ -10,8 +10,8 @@
   --muted: #aeb9c9;
   --accent: #c4f47c;
   --ink: #17210f;
-  --top: var(--safe-top, env(safe-area-inset-top, 0px));
-  --bottom: var(--safe-bottom, env(safe-area-inset-bottom, 0px));
+  --top: max(var(--safe-top, 0px), env(safe-area-inset-top, 0px));
+  --bottom: max(var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px));
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 body { margin: 0; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }

@@ -1,6 +1,6 @@
 const PREFIX = 'ipa-market-';
-const VERSION = PREFIX + 'v6';
-const CORE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png',
+const VERSION = PREFIX + 'v1.8';
+const CORE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './market.css', './catalog.js', './library.js', './market.js', './detail.css', './detail.js'];
 
 self.addEventListener('install', event => {
@@ -20,6 +20,10 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
+    if (request.destination === 'image') {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+    }
     try {
       const response = await fetch(request);
       if (response.ok) await cache.put(request, response.clone()).catch(() => {});

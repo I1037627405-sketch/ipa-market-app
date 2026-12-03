@@ -62,7 +62,7 @@ window.addEventListener('pageshow', event => {
 let touchStart;
 document.addEventListener('touchstart', event => {
   const touch = event.touches[0];
-  touchStart = event.touches.length === 1 && touch.clientX < 30 &&
+  touchStart = event.touches.length === 1 && touch.clientX < 46 &&
     !event.target.closest('.shots, .preview-overlay') ? { x: touch.clientX, y: touch.clientY } : null;
 }, { passive: true });
 document.addEventListener('touchmove', event => {
@@ -75,7 +75,7 @@ document.addEventListener('touchmove', event => {
     return;
   }
   if (deltaX > 8 && deltaX > deltaY && event.cancelable) event.preventDefault();
-  if (deltaX > 68 && deltaY < 52) {
+  if (deltaX > 58 && deltaX > deltaY && deltaY < 52) {
     touchStart = null;
     goBack();
   }

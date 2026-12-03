@@ -117,9 +117,11 @@ struct MarketWebView: UIViewRepresentable {
         func injectSafeArea() {
             guard let webView, let window = webView.window else { return }
             let insets = window.safeAreaInsets
+            let statusBarHeight = window.windowScene?.statusBarManager?.statusBarFrame.height ?? 0
+            let top = max(insets.top, statusBarHeight)
             let js = """
             if (document.documentElement) {
-                document.documentElement.style.setProperty('--safe-top', '\(insets.top)px');
+                document.documentElement.style.setProperty('--safe-top', '\(top)px');
                 document.documentElement.style.setProperty('--safe-bottom', '\(insets.bottom)px');
             }
             """

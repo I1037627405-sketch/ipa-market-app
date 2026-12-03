@@ -236,9 +236,3 @@ window.addEventListener('pageshow', () => {
   if (location.hash === '#library') void renderLibrary();
 });
 showTab(false);
-
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}

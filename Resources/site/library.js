@@ -29,3 +29,10 @@ const marketLibrary = (() => {
   }
   return { update };
 })();
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  const workerURL = new URL('./sw.js', document.currentScript.src);
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(workerURL).catch(() => {});
+  });
+}
