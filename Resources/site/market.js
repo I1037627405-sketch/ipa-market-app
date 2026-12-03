@@ -16,7 +16,8 @@ const controls = {
   sort: byId('sort'),
   sideload: byId('sideload'),
   low: byId('low-risk'),
-  new: byId('new-only')
+  new: byId('new-only'),
+  download: byId('downloadable-only')
 };
 let visibleCount = pageSize;
 let requestedLibrary = 0;
@@ -69,7 +70,9 @@ function appRow(app) {
   const count = versionCounts.get(app.group || app.id);
   copy.append(element('strong', '', app.title),
     element('small', '', [count > 1 ? count + ' 个版本' : app.version ? 'v' + app.version : '', system, app.sizeLabel].filter(Boolean).join(' · ')));
-  if (source) copy.append(element('small', 'app-source', source));
+  const status = { archive: '仅资料', unavailable: '下载失效', unverified: '下载待核实' }[app.download];
+  const metadata = [source, status].filter(Boolean).join(' · ');
+  if (metadata) copy.append(element('small', 'app-source', metadata));
   const arrow = element('span', 'row-arrow', '›');
   arrow.setAttribute('aria-hidden', 'true');
   link.append(icon, copy, arrow);
@@ -164,6 +167,7 @@ function renderBrowse() {
     (!filters.source || app.source === filters.source) &&
     (!filters.channel || app.channel === filters.channel) &&
     (!filters.new || app.batch === latestBatch) &&
+    (!filters.download || app.download === 'available') &&
     (!filters.sideload || app.type === 'ok') &&
     (!filters.low || app.risk === '低') &&
     (!filters.system || (app.system && compareVersions(app.system, filters.system) <= 0)) &&

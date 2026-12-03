@@ -69,3 +69,11 @@ body.preview-open { overflow: hidden; }
 .version-picker { display: grid; gap: 6px; margin-bottom: 12px; }
 .version-picker label { font-weight: 700; font-size: .88rem; }
 .version-picker select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.download-status {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .86rem;
+}
